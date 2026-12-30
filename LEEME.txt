@@ -1,0 +1,30 @@
+PLAZABARBER + PAYPHONE — PAQUETE INICIAL PARA VERCEL
+
+Contenido:
+- index.html: tu HTML original, preservado sin cambios.
+- api/confirm.js: endpoint servidor que recibe id y clientTransactionId de PayPhone
+  y solicita confirmación a PayPhone.
+- vercel.json: configuración de función en Vercel.
+
+IMPORTANTE:
+Este paquete NO está listo para cobrar todavía. El botón Cajita de PayPhone
+aún debe integrarse al carrito, y falta validar el importe contra un registro
+de pedido guardado. No anuncies pedidos como pagados basándote solo en el
+retorno al sitio.
+
+PASOS:
+1) Sube los archivos/carpetas a la raíz del repositorio GitHub de PlazaBarber.
+   index.html reemplaza el HTML actual; api/ y vercel.json son nuevos.
+2) Espera el deploy en Vercel.
+3) En Vercel > Project > Settings > Environment Variables, crea:
+   PAYPHONE_TOKEN = el token de tu aplicación PayPhone (secreto; no lo compartas).
+4) Redeploy el proyecto para que la variable esté disponible.
+5) En PayPhone Developer, URL de respuesta:
+   https://plazabarber.vercel.app/api/confirm
+6) Antes de producción, completar integración del SDK Cajita y comparar importe
+   confirmado contra el total del pedido. Impuestos deben ajustarse a la tarifa
+   aplicable por producto; no se fija una tarifa en este paquete.
+
+Documentación oficial:
+https://docs.payphone.app/cajita-de-pagos
+https://docs.payphone.app/configuracion-de-ambiente-y-credenciales
